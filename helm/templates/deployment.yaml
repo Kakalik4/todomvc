@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "todomvc.fullname" . }}
+  labels:
+    app: todomvc
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: todomvc
+  template:
+    metadata:
+      labels:
+        app: todomvc
+    spec:
+      containers:
+        - name: todomvc
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports:
+            - containerPort: {{ .Values.service.port }}

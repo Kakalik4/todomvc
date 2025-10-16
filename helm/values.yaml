@@ -1,0 +1,10 @@
+replicaCount: 2
+image:
+  repository: kakalik/todomvc-app
+  tag: "1.0"
+  pullPolicy: IfNotPresent
+service:
+  type: NodePort
+  port: 9323
+  nodePort: 30003
+resources: {}
