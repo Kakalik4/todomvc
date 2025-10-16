@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Run Playwright Test</title>
+</head>
+<body>
+  <button id="runTestBtn">Run Test</button>
+  <div id="status"></div>
+  <script>
+    document.getElementById('runTestBtn').onclick = async function() {
+      document.getElementById('status').innerText = 'Running...';
+      const res = await fetch('/run-test', { method: 'POST' });
+      const text = await res.text();
+      document.getElementById('status').innerText = text;
+    };
+  </script>
+</body>
+</html>

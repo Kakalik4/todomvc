@@ -1,0 +1,6 @@
+services:
+  todomvc-app:
+    image: kakalik/todomvc-app:1.0
+    container_name: todomvc-app
+    ports:
+      - 9323:9323
